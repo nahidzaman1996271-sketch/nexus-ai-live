@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://*.trycloudflare.com; frame-src https://*.trycloudflare.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self' https://*.trycloudflare.com https://raw.githubusercontent.com; frame-src https://*.trycloudflare.com; base-uri 'none'; form-action 'none'">
 <title>NEXUS AI | Public Library</title>
 <style>
   html, body { margin: 0; height: 100%; background: #0d1718; color: #ecf5f0; font: 1rem system-ui, sans-serif; }
@@ -23,7 +23,8 @@
   let current;
   async function connect() {
     try {
-      const response = await fetch("endpoint.json", { cache: "no-store" });
+      const pointer = "https://raw.githubusercontent.com/nahidzaman1996271-sketch/nexus-ai-live/main/endpoint.json";
+      const response = await fetch(pointer + "?t=" + Math.floor(Date.now() / 30000), { cache: "no-store", credentials: "omit" });
       if (!response.ok) throw new Error();
       const { origin } = await response.json();
       if (!/^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(origin)) throw new Error();
